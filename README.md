@@ -2,7 +2,7 @@
 
 Aeon adds portfolio features to WordPress through namespaced PHP services loaded by Composer.
 
-Current release: **0.4.1**.
+Current release: **0.5.1**.
 
 ## Features
 
@@ -65,10 +65,12 @@ From the Portfolio root, use the project-local WP-CLI wrapper:
 ```sh
 ./scripts/wp aeon flux status
 ./scripts/wp aeon flux status --prod
+./scripts/wp aeon flux status --environment=local
+./scripts/wp aeon flux status --local
 ./scripts/wp aeon flux pull <local-id> <remote-id>
 ```
 
-`status --prod` performs a read-only signed handshake against the configured Production URL. `pull` creates a local revision before applying the remote Post or Page. It can limit the operation with `--post-type=post|page` and `--fields=fields.title,fields.content`. Remote writes remain guarded through the editor until a separate CLI push workflow is agreed.
+`status` performs a read-only signed handshake against the configured Flux target and reports the current site environment separately from that target. Use `--environment=local|development|production`, or the `--local`, `--dev` and `--prod` aliases, to inspect a specific environment. `pull` creates a local revision before applying the remote Post or Page. It can limit the operation with `--post-type=post|page` and `--fields=fields.title,fields.content`. Remote writes remain guarded through the editor until a separate CLI push workflow is agreed.
 
 Develop alongside `portfolio`, `obel` and `rune` using the site containers. Run `composer install` here to create the development autoloader. In production, the site Composer autoloader loads Aeon's classes. If no autoloader is available, Aeon displays an administrator notice. The `vendor` directory is not committed. After adding or moving classes, run `composer dump-autoload` in this directory and refresh the site Composer metadata when updating the site dependency.
 
@@ -110,9 +112,9 @@ From the site directory, run `docker compose run --rm -w /workspace/aeon tools e
 
 ## Dashboard Environment and Media Defaults
 
-Under **Settings → Aeon → Dashboard**, select WordPress blue, Production red, Development orange or Local green. Aeon applies the chosen accent to the dashboard and block editor, including component colours and hover and focus states. Bedrock continues to determine the active site environment.
+Under **Settings → Aeon → Dashboard**, select Default, Local, Development or Production. Default retains the WordPress blue accent. Aeon applies the selected accent to the dashboard and block editor, including component colours and hover and focus states. These labels use the canonical keys `default`, `local`, `dev` and `prod`.
 
-The Dashboard section also stores optional base URLs for Local, Development and Production. The admin toolbar shows the detected environment and links to configured sites, preserving the current path and query where possible. Aeon hides Bedrock's search-indexing notice. Bedrock's indexing settings continue to control indexing.
+The Dashboard section also stores optional base URLs for Local, Development and Production. Unconfigured non-active environments stay collapsed until added. The admin toolbar shows the detected environment and links to configured sites, preserving the current path and query where possible. Aeon hides Bedrock's search-indexing notice. Bedrock's indexing settings continue to control indexing.
 
 Under **Settings → Aeon → Content → Default Featured Image**, choose an optional Media Library image for Posts and Pages that have no featured image. Clearing the setting or deleting the attachment removes the fallback. Aeon selects `placeholder.png` initially if it exists in the Media Library.
 
